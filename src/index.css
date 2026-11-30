@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --kiosk-primary: #0F4C5C;
+    --kiosk-accent: #0E7490;
+    --kiosk-success: #15803D;
+    --kiosk-error: #B91C1C;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+    background-color: #F2F6F9;
+    color: #0F172A;
+  }
+}
+
+@keyframes micPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.mic-pulse-ring {
+  animation: micPulseRing 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-pulse-ring {
+    animation: none;
+  }
+}

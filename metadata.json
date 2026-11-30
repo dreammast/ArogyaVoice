@@ -1,0 +1,6 @@
+{
+  "name": "ArogyaVoice OP Kiosk",
+  "description": "Voice-first Outpatient (OP) registration kiosk for Indian hospitals supporting English, Hindi, and Telugu.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
