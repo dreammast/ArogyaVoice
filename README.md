@@ -19,7 +19,20 @@ ArogyaVoice is a voice-first outpatient registration kiosk prototype. It guides 
 - React 19 and TypeScript
 - Vite 8 with Tailwind CSS 4
 - Express server for the production app and the `/api/tts` audio endpoint
+- Vercel deployment config with a serverless `/api/tts` function
 - Docker Compose for containerized production startup
+
+## Deploy to Vercel
+
+The repository includes [`vercel.json`](vercel.json) for the Vite production build and static output, plus [`api/tts.ts`](api/tts.ts) to serve the Hindi and Telugu text-to-speech fallback as a Vercel Function. The SPA rewrite sends client-side routes to `index.html` while Vercel serves the API function from `/api/tts`.
+
+To deploy from GitHub:
+
+1. Import the repository in Vercel and select the repository root as the project root.
+2. Leave the build settings on their detected values, or use the included values: build command `npm run build`, output directory `dist`, install command `npm install`.
+3. Deploy. No environment variables or API keys are required.
+
+The root `.npmrc` enables `legacy-peer-deps` because the current dependency tree fails npm's strict peer dependency resolution in the reported Vercel build. This is a compatibility workaround; the log excerpt does not include the full peer conflict, so update dependencies to compatible peer ranges when the complete `ERESOLVE` details are available. The `npm warn Unknown env config "cache-dir"` line is separate from the dependency resolution failure and is not set by this repository's `.npmrc`.
 
 ## Run with Docker Compose
 
